@@ -1,8 +1,14 @@
 :root {
+  color-scheme: dark;
   --anahata-inset-top: 0px;
   --anahata-inset-bottom: 0px;
   --anahata-safe-top: max(env(safe-area-inset-top, 0px), var(--anahata-inset-top, 0px));
   --anahata-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--anahata-inset-bottom, 0px));
+}
+
+html, body {
+  background-color: #000000;
+  margin: 0;
 }
 
 html {

@@ -11,9 +11,10 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --color-primary: #76c893; 
       --color-primary-dark: #52b69a; 
-      --color-bg-light: #ffffff;
+      --color-bg-light: #000000;
       
       /* Navigation Button Backgrounds (Transparent Dark) */
       --color-nav-bg-light: rgba(0, 0, 0, 0.2); 
@@ -26,13 +27,17 @@
       --color-text-dark: #1f2937;
     }
 
+    html, body {
+      background-color: #000000;
+      margin: 0;
+    }
+
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--color-bg-light);
+      background-color: #000000;
       color: var(--color-text-dark);
       min-height: 100vh;
       min-height: 100dvh;
-      margin: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -45,6 +50,7 @@
       width: 100vw;
       height: 100vh;
       height: 100dvh;
+      background-color: #000000;
       position: relative;
       padding-top: calc(var(--anahata-safe-top, 0px) + 8px);
       padding-bottom: calc(var(--anahata-safe-bottom, 0px) + 12px);

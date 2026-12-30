@@ -18,11 +18,14 @@
       --warn: #f4a261;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
+      background-color: #000000;
       margin: 0;
+    }
+    body {
       padding: calc(max(env(safe-area-inset-top, 0px), var(--anahata-inset-top, 0px)) + 20px) 16px calc(max(env(safe-area-inset-bottom, 0px), var(--anahata-inset-bottom, 0px)) + 96px);
       font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: #000000;
       color: var(--text);
       line-height: 1.45;
     }
@@ -188,6 +191,10 @@
       <a class="btn" href="https://astroden9-max.github.io/gribblet/ad_details.html">
         <span>Same-Origin Subpage (ad_details.html)</span>
         <span class="tag">New Tab Test</span>
+      </a>
+      <a class="btn" href="https://astroden9-max.github.io/gribblet/sponsourpage.html">
+        <span>Sponsor Test Page (sponsourpage.html)</span>
+        <span class="tag">Sponsor Test</span>
       </a>
       <a class="btn" href="https://example.com/" target="_blank" rel="noopener">
         <span>External target="_blank"</span>
