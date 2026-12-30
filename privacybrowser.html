@@ -3,33 +3,27 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Anahata Browser - A Private Browser. Built Independently.</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';" />
+    <title>Anahata Browser — Private. Independent. Zero Telemetry.</title>
+    <link rel="stylesheet" href="src/styles.css" />
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
         }
 
         html,
         body {
             color-scheme: dark;
-            background-color: #000000;
             margin: 0;
             padding: 0;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
             background-color: #000000;
-            /* Pure blackout style */
-            color: white;
+            color: #ffffff;
+            font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             overflow-x: hidden;
         }
 
@@ -38,28 +32,232 @@
             width: 100%;
             min-height: 100vh;
             min-height: 100dvh;
-            background-color: #000000;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.98)), url('https://images.unsplash.com/photo-1524492707947-2f85a514d715?q=80&w=1080&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.22), transparent 55%),
+                #000000;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding:
+                calc(24px + env(safe-area-inset-top, 0px)) 16px calc(76px + env(safe-area-inset-bottom, 0px));
         }
 
-        .text-shadow-emergency {
-            text-shadow: 0px 0px 14px rgba(220, 38, 38, 0.8);
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
         }
 
-        .action-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #991b1b;
+            border: 1px solid #dc2626;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            margin-bottom: 20px;
         }
 
-        .action-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2.1rem, 7vw, 4.1rem);
+            font-weight: 900;
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: #dc2626;
+            text-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+        }
+
+        h1 span {
+            color: #ffffff;
+        }
+
+        .lead {
+            margin: 0 auto 24px;
+            max-width: 600px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.55;
+            color: #d4d4d8;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .tor-banner {
+            background: rgba(127, 29, 29, 0.25);
+            border: 2px solid #dc2626;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .tor-tag {
+            display: inline-block;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            margin-bottom: 8px;
+        }
+
+        .tor-banner h2 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .tor-banner p {
+            margin: 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e4e4e7;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .card {
+            background: #111113;
+            border-left: 4px solid #dc2626;
+            padding: 16px;
+        }
+
+        .card.neutral {
+            border-left-color: #ffffff;
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #f87171;
+        }
+
+        .card.neutral h3 {
+            color: #ffffff;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #d4d4d8;
+        }
+
+        .appeal {
+            margin: 0 auto 22px;
+            max-width: 580px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #e4e4e7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px;
+            padding: 14px 22px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.45);
+        }
+
+        .btn-primary {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: #141417;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+        }
+
+        .secondary-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .secondary-links a {
+            color: #fca5a5;
+            text-decoration: none;
+        }
+
+        .secondary-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            left: 0;
+            width: 100%;
+            padding: 0 16px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #71717a;
+            z-index: 20;
+        }
+
+        .footer span {
+            color: #d4d4d8;
         }
 
         .accent-footer {
@@ -68,118 +266,83 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 1) 50%, rgba(220, 38, 38, 0.2) 100%);
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.15) 0%, #dc2626 50%, rgba(220, 38, 38, 0.15) 100%);
             z-index: 20;
         }
     </style>
 </head>
 
-<script>
-    // Ensure links safely handle WebViews and mail applications
-    document.addEventListener('click', function (e) {
-        const target = e.target.closest('a');
-        if (target && target.href.startsWith('mailto:')) {
-            e.preventDefault();
-            window.location.href = target.href;
-        }
-    });
-</script>
-
 <body>
-    <div class="blackout-bg p-4 sm:p-6">
-        <div
-            class="flex flex-col items-center justify-center text-center z-10 max-w-3xl mx-auto w-full anahata-ntp-safe">
+    <main class="blackout-bg">
+        <section class="container">
+            <div class="status-badge">
+                <span class="dot" aria-hidden="true"></span>
+                100% Independent &amp; Privacy-First
+            </div>
 
-            <!-- Top Status Alert Label -->
-            <span
-                class="bg-red-700 text-white text-xs md:text-sm font-black uppercase tracking-widest px-5 py-2 rounded-none border border-red-500 mb-6 flex items-center gap-2">
-                🔴 100% INDEPENDENT &amp; PRIVACY-FIRST
-            </span>
-
-            <!-- Headline -->
-            <h1
-                class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-red-600 text-shadow-emergency leading-none mb-4">
-                A PRIVATE BROWSER. <br><span class="text-white">BUILT INDEPENDENTLY.</span>
+            <h1>
+                A Private Browser.<br />
+                <span>Built Independently.</span>
             </h1>
 
-            <p
-                class="text-sm md:text-base font-bold mb-8 text-gray-300 max-w-xl mx-auto uppercase tracking-wide leading-relaxed">
-                Anahata is a free, ad-free, privacy-first browser built independently to give users worldwide full
-                control over their web experience.
+            <p class="lead">
+                Anahata Browser is an independent, ad-free Android browser engineered by Anahata Software with zero
+                telemetry and local-first control.
             </p>
 
-            <!-- Upcoming Release Special Banner -->
-            <div
-                class="w-full max-w-2xl bg-red-950/40 border-2 border-red-600 p-5 mb-8 text-left relative overflow-hidden">
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                    <div>
-                        <span
-                            class="bg-red-600 text-white text-[10px] font-black uppercase px-2 py-0.5 tracking-wider">UPCOMING
-                            RELEASE</span>
-                        <h2 class="text-lg font-black uppercase text-white tracking-tight mt-1">NATIVE TOR INTEGRATION —
-                            COMING SOON</h2>
-                        <p class="text-xs text-zinc-300 font-medium leading-normal mt-1">
-                            We are currently building our next major update with integrated Tor onion routing for true
-                            decentralized privacy and zero-tracking network security.
-                        </p>
-                    </div>
-                </div>
+            <div class="tor-banner">
+                <span class="tor-tag">Active Architecture</span>
+                <h2>Fail-Closed Rust Arti Tor Routing</h2>
+                <p>
+                    Built with native Rust Arti SOCKS5 routing, per-tab circuit isolation, and one-tap identity rotation
+                    so Tor sessions never silently fall back to clearnet.
+                </p>
             </div>
 
-            <!-- Feature Matrix Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mb-8">
-
-                <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-                    <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🛡️ Privacy-First</h3>
-                    <p class="text-xs text-gray-300 mt-1 font-medium">Zero tracking, no user data collection, and
-                        strictly protected browsing sessions.</p>
-                </div>
-
-                <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-                    <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🚫 Inbuilt Ad Blocker</h3>
-                    <p class="text-xs text-gray-300 mt-1 font-medium">Automatically blocks third-party trackers,
-                        intrusive popups, and malicious scripts.</p>
-                </div>
-
-                <div class="bg-zinc-900/90 border-l-4 border-white p-4 text-left">
-                    <h3 class="text-xs font-black text-white uppercase tracking-wider">🎧 Background Audio</h3>
-                    <p class="text-xs text-gray-300 mt-1 font-medium">Keep listening to your favorite media and streams
-                        even with your screen turned off.</p>
-                </div>
-
+            <div class="grid">
+                <article class="card">
+                    <h3>Zero Telemetry</h3>
+                    <p>Rewards, ads, P3A pings, and background reporting are stripped out—no cloud traps or hidden usage
+                        beacons.</p>
+                </article>
+                <article class="card">
+                    <h3>Data Saver &amp; Lite Mode</h3>
+                    <p>Local request filtering blocks trackers, pings, and prefetches to cut mobile data use with zero
+                        proxy snooping.</p>
+                </article>
+                <article class="card neutral">
+                    <h3>Hardened Android</h3>
+                    <p>App Lock with screenshot protection, masked sensitive clipboards, and manual-only translation.
+                    </p>
+                </article>
             </div>
 
-            <!-- 20-Second Review Appeal -->
-            <p class="text-xs md:text-sm font-semibold text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">
-                If you enjoy using Anahata, <strong class="text-white">it takes only 20 seconds to leave an honest
-                    review</strong> on the Play Store. Your rating helps our independent project grow, or you can send
-                us direct feedback to let us know what to improve!
+            <p class="appeal">
+                If Anahata fits your workflow, <strong>a 20-second rating on Google Play</strong> helps independent
+                development—or send direct notes on bugs, Tor bridges, and features.
             </p>
 
-            <!-- Active Navigation Buttons (Styled exactly like your template) -->
-            <div
-                class="flex flex-col sm:flex-row w-full sm:w-auto sm:space-x-4 space-y-3 sm:space-y-0 px-4 sm:px-0 mb-6">
-                <a href="market://details?id=com.anahata.browser_default"
-                    class="action-btn w-full sm:w-60 text-center bg-red-600 hover:bg-red-700 text-white text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
-                    Support Project ↗
+            <div class="actions">
+                <a class="btn btn-primary" href="market://details?id=com.anahata.browser_default">
+                    Rate on Google Play
                 </a>
-                <a href="mailto:anahata.software@gmail.com?subject=Anahata%20Browser%20Feedback&body=Hello%20Anahata%20Team,%0D%0A%0D%0AI'd%20like%20to%20share%20some%20feedback%20about%20Anahata%20Browser:%0D%0A%0D%0AWhat%20I%20like:%0D%0A%0D%0AWhat%20could%20be%20improved:%0D%0A%0D%0AFeature%20I'd%20like%20to%20see:"
-                    class="action-btn w-full sm:w-60 text-center bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
+                <a class="btn btn-secondary"
+                    href="mailto:anahata.software@gmail.com?subject=Anahata%20Browser%20Feedback">
                     Send Feedback
                 </a>
             </div>
 
-        </div>
+            <div class="secondary-links">
+                <a href="sponsourpage.html?anahata_open=tab">Advertise with Us</a>
+                <a href="ad_details.html?anahata_open=tab">Ad Examples</a>
+            </div>
+        </section>
 
-        <!-- Bottom Alert Footer -->
-        <div
-            class="absolute bottom-4 anahata-bottom-caption left-1/2 -translate-x-1/2 text-zinc-600 text-xs font-bold tracking-widest text-center w-full px-4 z-20 uppercase">
-            POWERED BY ANAHATA SOFTWARE &bull; CONTACT: <span class="text-zinc-400">anahata.software@gmail.com</span>
-        </div>
-
-        <!-- Global Accent Footer Bar -->
-        <div class="accent-footer"></div>
-    </div>
+        <footer class="footer">
+            Anahata Software &bull; Contact: <span>anahata.software@gmail.com</span>
+        </footer>
+        <div class="accent-footer" aria-hidden="true"></div>
+    </main>
 </body>
 
 </html>

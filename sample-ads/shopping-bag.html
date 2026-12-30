@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';" />
     <title>Mega Sale 12.12</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../src/styles.css">
     <style>
         body {
-            font-family: 'Montserrat', sans-serif;
+            font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
         .red-gradient-bg {
             background: linear-gradient(to right, #e23d46 0%, #d82b34 100%);

@@ -5,8 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline';" />
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';" />
     <title>Anahata Browser — Private. Independent. Zero Telemetry.</title>
+    <link rel="stylesheet" href="src/styles.css" />
     <style>
         *,
         *::before,
@@ -305,9 +306,9 @@
                         beacons.</p>
                 </article>
                 <article class="card">
-                    <h3>Native Shields</h3>
-                    <p>Blocks third-party trackers, intrusive popups, and malicious scripts with local-first protection.
-                    </p>
+                    <h3>Data Saver &amp; Lite Mode</h3>
+                    <p>Local request filtering blocks trackers, pings, and prefetches to cut mobile data use with zero
+                        proxy snooping.</p>
                 </article>
                 <article class="card neutral">
                     <h3>Hardened Android</h3>

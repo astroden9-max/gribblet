@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';" />
   <title>Advertise with Us - Place Your Ads on Our App!</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css" />
   <style>
     body {
-      font-family: 'Montserrat', sans-serif;
+      font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -51,17 +52,6 @@
     }
   </style>
 </head>
-  <script>
-  // Detect clicks on mailto links and notify parent
-  document.addEventListener('click', function (e) {
-    const target = e.target.closest('a');
-
-    if (target && target.href.startsWith('mailto:')) {
-      e.preventDefault(); // Stop iframe from blocking it
-      window.parent.postMessage({ type: 'open-mail', href: target.href }, '*');
-    }
-  });
-</script>
 
 <body>
   <div class="full-screen-bg">

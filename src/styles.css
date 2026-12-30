@@ -1,14 +1,18 @@
+@import "../assets/vendor/gribblet-ui.css";
+
 :root {
   color-scheme: dark;
   --anahata-safe-top: env(safe-area-inset-top, 0px);
   --anahata-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-html,
-body {
-  background-color: #000000;
-  margin: 0;
-  padding: 0;
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 .anahata-ntp-safe {
