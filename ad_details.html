@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ad Examples Viewer (Day Theme)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+  <link rel="stylesheet" href="src/styles.css">
 
   <style>
     :root {
@@ -29,20 +30,25 @@
       font-family: 'Montserrat', sans-serif;
       background-color: var(--color-bg-light);
       color: var(--color-text-dark);
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       position: relative;
     }
 
     .ad-viewer-container {
       width: 100vw;
       height: 100vh;
-      position: absolute;
-      top: 0;
-      left: 0;
+      height: 100dvh;
+      position: relative;
+      padding-top: calc(var(--anahata-safe-top, 0px) + 8px);
+      padding-bottom: calc(var(--anahata-safe-bottom, 0px) + 12px);
+      box-sizing: border-box;
     }
 
     .ad-iframe {

@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Support Us - Rate Our App on Play Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
   <style>
     :root {
       --primary-90: #195073; /* Deep ocean blue */
@@ -30,6 +31,7 @@
       position: relative;
       width: 100vw;
       min-height: 100vh;
+      min-height: 100dvh;
       background: linear-gradient(135deg, var(--primary-90) 0%, var(--primary-10) 100%);
       background-image: url('https://images.unsplash.com/photo-1524492707947-2f85a514d715?q=80&w=1080&auto=format&fit=crop');
       background-size: cover;
@@ -40,7 +42,8 @@
       justify-content: center;
       align-items: center;
       color: white;
-      padding: 2rem 1rem;
+      padding: calc(var(--anahata-safe-top, 0px) + 2rem) 1rem calc(var(--anahata-safe-bottom, 0px) + 5rem);
+      box-sizing: border-box;
     }
 
     .pattern-overlay {
@@ -160,7 +163,7 @@
       <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full justify-center items-center">
         <!-- Play Store Link -->
         <a
-          href="https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME"
+          href="https://play.google.com/store/apps/details?id=com.anahata.browser_default"
           target="_blank"
           class="cta-primary w-full sm:w-auto text-sm md:text-lg font-black py-4 px-8 rounded-full shadow-2xl flex items-center justify-center"
         >
@@ -172,7 +175,7 @@
 
         <!-- Share Link -->
         <a
-          href="whatsapp://send?text=Namaste! I'm supporting local Indian innovation by using this amazing app from Anahata Software. Check it out and support Atmanirbhar Bharat: https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME"
+          href="https://wa.me/?text=Namaste%21%20I%27m%20supporting%20local%20Indian%20innovation%20by%20using%20this%20amazing%20app%20from%20Anahata%20Software.%20Check%20it%20out%20and%20support%20Atmanirbhar%20Bharat%3A%20https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.anahata.browser_default"
           class="cta-secondary w-full sm:w-auto text-sm md:text-lg font-bold py-4 px-8 rounded-full flex items-center justify-center"
         >
           <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24">
@@ -196,7 +199,7 @@
         <div class="flex-1 bg-[#138808]"></div>
     </div>
 
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white text-[10px] md:text-sm font-semibold tracking-widest opacity-60 z-20 text-center w-full px-4">
+    <div class="absolute bottom-6 anahata-bottom-caption left-1/2 -translate-x-1/2 text-white text-[10px] md:text-sm font-semibold tracking-widest opacity-60 z-20 text-center w-full px-4">
       BHARAT MEIN NIRMIT ❤️ BY ANAHATA SOFTWARE
     </div>
   </div>

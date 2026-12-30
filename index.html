@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline' 'self'; script-src 'unsafe-inline';" />
   <title>Anahata NTP Navigation Test</title>
+  <link rel="stylesheet" href="src/styles.css" />
   <style>
     :root {
       color-scheme: dark;
@@ -19,7 +20,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px;
+      padding: calc(max(env(safe-area-inset-top, 0px), var(--anahata-inset-top, 0px)) + 20px) 16px calc(max(env(safe-area-inset-bottom, 0px), var(--anahata-inset-bottom, 0px)) + 96px);
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
