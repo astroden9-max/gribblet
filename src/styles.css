@@ -23,7 +23,7 @@ html {
 }
 
 .anahata-page-safe {
-  padding-top: calc(var(--anahata-safe-top) + 1rem);
+  padding-top: calc(var(--anahata-safe-top) + 1.25rem);
   padding-bottom: calc(var(--anahata-safe-bottom) + 4.5rem);
   box-sizing: border-box;
 }
