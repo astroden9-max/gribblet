@@ -2,28 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Advertise with Us - Place Your Ads on Our App!</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css">
   <style>
-    html, body {
-      color-scheme: dark;
-      background-color: #dc2626;
+    body {
       font-family: 'Montserrat', sans-serif;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
     }
 
     .full-screen-bg {
       position: relative;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-color: #dc2626;
+      width: 100vw;
+      height: 100vh;
       background-image: url('./assets/images/coming_soon.png');
       background-size: cover;
       background-position: center;
@@ -70,7 +64,7 @@
 </script>
 
 <body>
-  <div class="full-screen-bg anahata-page-safe">
+  <div class="full-screen-bg">
     <div class="flex flex-col items-center justify-center text-center z-10 p-4 ">
       <p class="text-xl md:text-2xl font-semibold uppercase tracking-wide mb-3 text-shadow-custom mt-12">
         REACH OUT AUDIENCE
@@ -97,7 +91,7 @@
 </p>
     </div>
 <div
-      class="absolute bottom-6 anahata-bottom-caption left-1/2 -translate-x-1/2 text-white text-sm md:text-base font-semibold tracking-wider opacity-90 z-20"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white text-sm md:text-base font-semibold tracking-wider opacity-90 z-20"
     >
       CONTACT US: anahata.software@gmail.com
     </div>

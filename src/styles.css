@@ -1,19 +1,14 @@
 :root {
   color-scheme: dark;
-  --anahata-inset-top: 0px;
-  --anahata-inset-bottom: 0px;
-  --anahata-safe-top: max(env(safe-area-inset-top, 0px), var(--anahata-inset-top, 0px));
-  --anahata-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--anahata-inset-bottom, 0px));
+  --anahata-safe-top: env(safe-area-inset-top, 0px);
+  --anahata-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-html, body {
+html,
+body {
   background-color: #000000;
   margin: 0;
-}
-
-html {
-  scroll-padding-top: calc(var(--anahata-safe-top) + 12px);
-  scroll-padding-bottom: calc(var(--anahata-safe-bottom) + 96px);
+  padding: 0;
 }
 
 .anahata-ntp-safe {
@@ -28,10 +23,6 @@ html {
   box-sizing: border-box;
 }
 
-.anahata-sponsored-badge {
-  top: calc(var(--anahata-safe-top) + 1rem) !important;
-}
-
 .anahata-bottom-caption {
-  bottom: calc(var(--anahata-safe-bottom) + 1.25rem) !important;
+  bottom: calc(var(--anahata-safe-bottom) + 1.25rem);
 }

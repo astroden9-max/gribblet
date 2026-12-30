@@ -1,41 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Anahata Browser - A Private Browser. Built Independently.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Advertise with Us - Place Your Ads on Anahata Browser</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles.css">
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
         }
 
         html,
         body {
             color-scheme: dark;
             background-color: #000000;
+            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             margin: 0;
             padding: 0;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #000000; /* Pure blackout style */
-            color: white;
             overflow-x: hidden;
+            overflow-y: auto;
         }
 
-        .blackout-bg {
+        .full-screen-bg {
             position: relative;
             width: 100%;
             min-height: 100vh;
             min-height: 100dvh;
-            background-color: #000000;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.98)), url('https://images.unsplash.com/photo-1524492707947-2f85a514d715?q=80&w=1080&auto=format&fit=crop');
+            background-color: #dc2626;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.78)), url('./assets/images/coming_soon.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -43,121 +41,322 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            color: #ffffff;
+            padding-bottom: 72px;
         }
 
-        .text-shadow-emergency {
-            text-shadow: 0px 0px 14px rgba(220, 38, 38, 0.8);
+        @media (orientation: landscape) {
+            .full-screen-bg {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.78)), url('./assets/images/coming_soon_land.png');
+            }
         }
 
-        .action-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .action-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
-        }
-
-        .accent-footer {
-            position: absolute;
-            bottom: 0;
-            left: 0;
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
             width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 1) 50%, rgba(220, 38, 38, 0.2) 100%);
+            max-width: 820px;
+            padding: 20px 16px;
+        }
+
+        .eyebrow {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 8px 0 8px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.08;
+            margin: 0 0 16px;
+        }
+
+        .text-shadow-custom {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 24px;
+            border-radius: 9999px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38);
+        }
+
+        .cta-primary {
+            background-color: #ffffff;
+            color: #b91c1c;
+        }
+
+        .cta-secondary {
+            background-color: #111827;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .route-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .route-card {
+            background: rgba(0, 0, 0, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .route-card h2 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fca5a5;
+            margin: 0 0 10px;
+        }
+
+        .route-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .route-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .route-link:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .route-tag {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fecaca;
+            white-space: nowrap;
+        }
+
+        .promo-copy {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 18px 0 0;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .footer-contact {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            opacity: 0.92;
             z-index: 20;
+            text-align: center;
+            width: 100%;
+            padding: 0 16px;
         }
     </style>
 </head>
 
-<script>
-// Ensure links safely handle WebViews and mail applications
-document.addEventListener('click', function (e) {
-    const target = e.target.closest('a');
-    if (target && target.href.startsWith('mailto:')) {
-        e.preventDefault();
-        window.location.href = target.href;
-    }
-});
-</script>
-
 <body>
-<div class="blackout-bg p-4 sm:p-6">
-    <div class="flex flex-col items-center justify-center text-center z-10 max-w-3xl mx-auto w-full anahata-ntp-safe">
+    <div class="full-screen-bg anahata-page-safe">
+        <div class="hero-content">
+            <p class="eyebrow text-shadow-custom">
+                REACH OUR AUDIENCE
+            </p>
+            <h1 class="hero-title text-shadow-custom">
+                Place Your Ads <br> on Anahata
+            </h1>
 
-    <!-- Top Status Alert Label -->
-    <span class="bg-red-700 text-white text-xs md:text-sm font-black uppercase tracking-widest px-5 py-2 rounded-none border border-red-500 mb-6 flex items-center gap-2">
-        🔴 100% INDEPENDENT &amp; PRIVACY-FIRST
-    </span>
-
-    <!-- Headline -->
-    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-red-600 text-shadow-emergency leading-none mb-4">
-        A PRIVATE BROWSER. <br><span class="text-white">BUILT INDEPENDENTLY.</span>
-    </h1>
-
-    <p class="text-sm md:text-base font-bold mb-8 text-gray-300 max-w-xl mx-auto uppercase tracking-wide leading-relaxed">
-        Anahata is a free, ad-free, privacy-first browser built independently to give users worldwide full control over their web experience.
-    </p>
-
-    <!-- Upcoming Release Special Banner -->
-    <div class="w-full max-w-2xl bg-red-950/40 border-2 border-red-600 p-5 mb-8 text-left relative overflow-hidden">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-                <span class="bg-red-600 text-white text-[10px] font-black uppercase px-2 py-0.5 tracking-wider">UPCOMING RELEASE</span>
-                <h2 class="text-lg font-black uppercase text-white tracking-tight mt-1">NATIVE TOR INTEGRATION — COMING SOON</h2>
-                <p class="text-xs text-zinc-300 font-medium leading-normal mt-1">
-                    We are currently building our next major update with integrated Tor onion routing for true decentralized privacy and zero-tracking network security.
-                </p>
+            <div class="cta-row">
+                <a href="mailto:anahata.software@gmail.com?subject=Advertising%20Inquiry%20for%20Anahata"
+                    class="cta-button cta-primary">
+                    Inquire via Mail App
+                </a>
+                <a href="ad_details.html?anahata_open=tab"
+                    class="cta-button cta-secondary">
+                    See Ad Examples
+                </a>
             </div>
+
+            <div class="route-grid">
+                <div class="route-card">
+                    <h2>Native App Handoff (anahata_open=app)</h2>
+                    <div class="route-links">
+                        <a href="mailto:anahata.software@gmail.com?subject=Advertising%20Inquiry%20for%20Anahata" class="route-link">
+                            <span>Mail App (Direct mailto:)</span>
+                            <span class="route-tag">Mail App</span>
+                        </a>
+                        <a href="https://www.youtube.com/@IndianGaming_Official?anahata_open=app" target="_top" class="route-link">
+                            <span>YouTube</span>
+                            <span class="route-tag">YT App</span>
+                        </a>
+                        <a href="https://www.instagram.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Instagram</span>
+                            <span class="route-tag">IG App</span>
+                        </a>
+                        <a href="https://www.facebook.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Facebook</span>
+                            <span class="route-tag">FB App</span>
+                        </a>
+                        <a href="https://x.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>X / Twitter</span>
+                            <span class="route-tag">X App</span>
+                        </a>
+                        <a href="https://t.me/share/url?url=https://astroden9-max.github.io/gribblet/&anahata_open=app" target="_top" class="route-link">
+                            <span>Telegram</span>
+                            <span class="route-tag">TG App</span>
+                        </a>
+                        <a href="https://www.snapchat.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Snapchat</span>
+                            <span class="route-tag">Snap App</span>
+                        </a>
+                        <a href="https://www.linkedin.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>LinkedIn</span>
+                            <span class="route-tag">LI App</span>
+                        </a>
+                        <a href="https://wa.me/?text=Check%20Anahata%20Browser&anahata_open=app" target="_top" class="route-link">
+                            <span>WhatsApp</span>
+                            <span class="route-tag">WA App</span>
+                        </a>
+                        <a href="market://details?id=com.anahata.browser_default" class="route-link">
+                            <span>Google Play Store</span>
+                            <span class="route-tag">Play Store</span>
+                        </a>
+                        <a href="https://www.flipkart.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Flipkart</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://www.amazon.in/?anahata_open=app" target="_top" class="route-link">
+                            <span>Amazon India</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://www.swiggy.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Swiggy</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://www.zomato.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Zomato</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://www.hotstar.com/in?anahata_open=app" target="_top" class="route-link">
+                            <span>JioHotstar</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://phonepe.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>PhonePe</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://paytm.com/?anahata_open=app" target="_top" class="route-link">
+                            <span>Paytm</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                        <a href="https://www.irctc.co.in/?anahata_open=app" target="_top" class="route-link">
+                            <span>IRCTC Rail Connect</span>
+                            <span class="route-tag">India App</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="route-card">
+                    <h2>New Browser Tab Handoff (anahata_open=tab)</h2>
+                    <div class="route-links">
+                        <a href="ad_details.html?anahata_open=tab" class="route-link">
+                            <span>Interactive Ad Examples</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://astroden9-max.github.io/gribblet/sponsourpage.html?anahata_open=tab" class="route-link">
+                            <span>Sponsor Inquiry Page</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://www.youtube.com/@IndianGaming_Official?anahata_open=tab" target="_top" class="route-link">
+                            <span>YouTube in Browser Tab</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://www.instagram.com/?anahata_open=tab" target="_top" class="route-link">
+                            <span>Instagram in Browser Tab</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://www.facebook.com/?anahata_open=tab" target="_top" class="route-link">
+                            <span>Facebook in Browser Tab</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://x.com/?anahata_open=tab" target="_top" class="route-link">
+                            <span>X / Twitter in Browser Tab</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://www.snapchat.com/?anahata_open=tab" target="_top" class="route-link">
+                            <span>Snapchat in Browser Tab</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                        <a href="https://astroden9-max.github.io/gribblet/privacybrowser.html?anahata_open=tab" class="route-link">
+                            <span>Anahata Privacy Overview</span>
+                            <span class="route-tag">New Tab</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="promo-copy text-shadow-custom">
+                Launch your campaign or promote your brand with us. <br>
+                Limited free promotion slots available for early partners — grab yours today!
+            </p>
+        </div>
+
+        <div class="footer-contact anahata-bottom-caption">
+            CONTACT US: anahata.software@gmail.com
         </div>
     </div>
-
-    <!-- Feature Matrix Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mb-8">
-
-        <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-            <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🛡️ Privacy-First</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Zero tracking, no user data collection, and strictly protected browsing sessions.</p>
-        </div>
-
-        <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-            <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🚫 Inbuilt Ad Blocker</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Automatically blocks third-party trackers, intrusive popups, and malicious scripts.</p>
-        </div>
-
-        <div class="bg-zinc-900/90 border-l-4 border-white p-4 text-left">
-            <h3 class="text-xs font-black text-white uppercase tracking-wider">🎧 Background Audio</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Keep listening to your favorite media and streams even with your screen turned off.</p>
-        </div>
-
-    </div>
-
-    <!-- 20-Second Review Appeal -->
-    <p class="text-xs md:text-sm font-semibold text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">
-        If you enjoy using Anahata, <strong class="text-white">it takes only 20 seconds to leave an honest review</strong> on the Play Store. Your rating helps our independent project grow, or you can send us direct feedback to let us know what to improve!
-    </p>
-
-    <!-- Active Navigation Buttons (Styled exactly like your template) -->
-    <div class="flex flex-col sm:flex-row w-full sm:w-auto sm:space-x-4 space-y-3 sm:space-y-0 px-4 sm:px-0 mb-6">
-        <a href="market://details?id=com.anahata.browser_default"
-           class="action-btn w-full sm:w-60 text-center bg-red-600 hover:bg-red-700 text-white text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
-           Support Project ↗
-        </a>
-        <a href="mailto:anahata.software@gmail.com?subject=Anahata%20Browser%20Feedback&body=Hello%20Anahata%20Team,%0D%0A%0D%0AI'd%20like%20to%20share%20some%20feedback%20about%20Anahata%20Browser:%0D%0A%0D%0AWhat%20I%20like:%0D%0A%0D%0AWhat%20could%20be%20improved:%0D%0A%0D%0AFeature%20I'd%20like%20to%20see:"
-           class="action-btn w-full sm:w-60 text-center bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
-           Send Feedback
-        </a>
-    </div>
-
-    </div>
-
-    <!-- Bottom Alert Footer -->
-    <div class="absolute bottom-4 anahata-bottom-caption left-1/2 -translate-x-1/2 text-zinc-600 text-xs font-bold tracking-widest text-center w-full px-4 z-20 uppercase">
-        POWERED BY ANAHATA SOFTWARE &bull; CONTACT: <span class="text-zinc-400">anahata.software@gmail.com</span>
-    </div>
-
-    <!-- Global Accent Footer Bar -->
-    <div class="accent-footer"></div>
-</div>
 </body>
+
 </html>
