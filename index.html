@@ -74,82 +74,76 @@ document.addEventListener('click', function (e) {
 
 <body>
 <div class="blackout-bg p-4 sm:p-6">
-    <div class="flex flex-col items-center justify-center text-center z-10 max-w-3xl mx-auto w-full pt-6 pb-16">
+    <div class="flex flex-col items-center justify-center text-center z-10 max-w-3xl mx-auto w-full pt-6 pb-20">
     
-    <!-- Top Status Alert Label -->
-    <span class="bg-red-700 text-white text-xs md:text-sm font-black uppercase tracking-widest px-5 py-2 rounded-none border border-red-500 mb-6 flex items-center gap-2">
-        🔴 100% INDEPENDENT &amp; PRIVACY-FIRST
-    </span>
-    
-    <!-- Headline -->
-    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-red-600 text-shadow-emergency leading-none mb-4">
-        A PRIVATE BROWSER. <br><span class="text-white">BUILT INDEPENDENTLY.</span>
-    </h1>
+        <!-- Top Status Alert Label -->
+        <span class="bg-red-700 text-white text-xs md:text-sm font-black uppercase tracking-widest px-5 py-2 rounded-none border border-red-500 mb-6 flex items-center gap-2">
+            🔴 INDEPENDENT &amp; PRIVACY-FIRST &bull; BUILT IN INDIA
+        </span>
+        
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter text-red-600 text-shadow-emergency leading-none mb-4">
+            A PRIVATE BROWSER. <br><span class="text-white">BUILT INDEPENDENTLY.</span>
+        </h1>
 
-    <p class="text-sm md:text-base font-bold mb-8 text-gray-300 max-w-xl mx-auto uppercase tracking-wide leading-relaxed">
-        Anahata is a free, ad-free, privacy-first browser built independently to give users worldwide full control over their web experience.
-    </p>
+        <p class="text-sm md:text-base font-bold mb-8 text-gray-300 max-w-xl mx-auto uppercase tracking-wide leading-relaxed">
+            Zero telemetry, stripped bloat, and fail-closed Rust Tor routing—built independently by Anahata Software with no hidden pings or cloud-sync traps.
+        </p>
 
-    <!-- Upcoming Release Special Banner -->
-    <div class="w-full max-w-2xl bg-red-950/40 border-2 border-red-600 p-5 mb-8 text-left relative overflow-hidden">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-                <span class="bg-red-600 text-white text-[10px] font-black uppercase px-2 py-0.5 tracking-wider">UPCOMING RELEASE</span>
-                <h2 class="text-lg font-black uppercase text-white tracking-tight mt-1">NATIVE TOR INTEGRATION — COMING SOON</h2>
-                <p class="text-xs text-zinc-300 font-medium leading-normal mt-1">
-                    We are currently building our next major update with integrated Tor onion routing for true decentralized privacy and zero-tracking network security.
-                </p>
+        <!-- Built-in Tor Mode Special Banner -->
+        <div class="w-full max-w-2xl bg-red-950/40 border-2 border-red-600 p-5 mb-8 text-left relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="bg-red-600 text-white text-[10px] font-black uppercase px-2 py-0.5 tracking-wider">NOW LIVE &bull; FAIL-CLOSED</span>
+                    <h2 class="text-lg font-black uppercase text-white tracking-tight mt-1">NATIVE RUST ARTI TOR INTEGRATION</h2>
+                    <p class="text-xs text-zinc-300 font-medium leading-normal mt-1">
+                        Powered by native <span class="text-white font-bold">libarti_android.so</span> routing strictly over local SOCKS5 (<span class="text-white font-bold">127.0.0.1:9050</span>). Navigations hold until Tor is ready so traffic never silently leaks to clearnet—with per-tab circuit isolation and one-tap <span class="text-white font-bold">New Identity</span> rotation.
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Feature Matrix Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mb-8">
-        
-        <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-            <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🛡️ Privacy-First</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Zero tracking, no user data collection, and strictly protected browsing sessions.</p>
+        <!-- Feature Matrix Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mb-8">
+            
+            <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
+                <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🛡️ Zero Telemetry</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">Wallet, Rewards, Ads, and P3A reporting are compiled out. No background usage pings or cloud-sync traps.</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
+                <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🔒 Privacy Hardened</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">App Lock with FLAG_SECURE, sensitive clipboard masking for Tor &amp; Incognito, and allowBackup=false.</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border-l-4 border-white p-4 text-left">
+                <h3 class="text-xs font-black text-white uppercase tracking-wider">🚫 Clean Ad Block</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">Built-in ad blocking pauses filter updates during Tor Mode. Translation runs manual-only with zero background pings.</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border-l-4 border-white p-4 text-left">
+                <h3 class="text-xs font-black text-white uppercase tracking-wider">📥 Local Import</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">Import Chrome bookmarks &amp; password CSVs strictly into your regular profile—never mixed into Tor or Incognito.</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
+                <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🎧 Background Audio</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">Keep listening to your favorite media and streams even with your screen turned off.</p>
+            </div>
+
+            <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
+                <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">⚡ Play-Clean Build</h3>
+                <p class="text-xs text-gray-300 mt-1 font-medium">Lightweight release manifest with REQUEST_INSTALL_PACKAGES &amp; QUERY_ALL_PACKAGES stripped.</p>
+            </div>
+
         </div>
 
-        <div class="bg-zinc-900/90 border-l-4 border-red-600 p-4 text-left">
-            <h3 class="text-xs font-black text-red-500 uppercase tracking-wider">🚫 Inbuilt Ad Blocker</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Automatically blocks third-party trackers, intrusive popups, and malicious scripts.</p>
-        </div>
+        <!-- 20-Second Review Appeal -->
+        <p class="text-xs md:text-sm font-semibold text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">
+            If you enjoy using Anahata, <strong class="text-white">it takes only 20 seconds to leave an honest review</strong> on the Play Store. Your rating helps our independent project grow, or you can send us direct feedback to let us know what to improve!
+        </p>
 
-        <div class="bg-zinc-900/90 border-l-4 border-white p-4 text-left">
-            <h3 class="text-xs font-black text-white uppercase tracking-wider">🎧 Background Audio</h3>
-            <p class="text-xs text-gray-300 mt-1 font-medium">Keep listening to your favorite media and streams even with your screen turned off.</p>
-        </div>
-
-    </div>
-
-    <!-- 20-Second Review Appeal -->
-    <p class="text-xs md:text-sm font-semibold text-gray-300 max-w-xl mx-auto mb-8 leading-relaxed">
-        If you enjoy using Anahata, <strong class="text-white">it takes only 20 seconds to leave an honest review</strong> on the Play Store. Your rating helps our independent project grow, or you can send us direct feedback to let us know what to improve!
-    </p>
-
-    <!-- Active Navigation Buttons (Styled exactly like your template) -->
-    <div class="flex flex-col sm:flex-row w-full sm:w-auto sm:space-x-4 space-y-3 sm:space-y-0 px-4 sm:px-0 mb-6">
-        <a href="market://details?id=com.anahata.browser_default"
-           onclick="setTimeout(function(){ window.location.href='https://play.google.com/store/apps/details?id=com.anahata.browser_default'; }, 500);"
-           class="action-btn w-full sm:w-60 text-center bg-red-600 hover:bg-red-700 text-white text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
-           Support Project ↗
-        </a>
-        <a href="mailto:anahata.software@gmail.com?subject=Anahata%20Browser%20Feedback&body=Hello%20Anahata%20Team,%0D%0A%0D%0AI'd%20like%20to%20share%20some%20feedback%20about%20Anahata%20Browser:%0D%0A%0D%0AWhat%20I%20like:%0D%0A%0D%0AWhat%20could%20be%20improved:%0D%0A%0D%0AFeature%20I'd%20like%20to%20see:"
-           class="action-btn w-full sm:w-60 text-center bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 text-base font-black uppercase py-3.5 px-6 rounded-none tracking-wide">
-           Send Feedback 
-        </a>
-    </div>
-
-    </div>
-
-    <!-- Bottom Alert Footer -->
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-zinc-600 text-xs font-bold tracking-widest text-center w-full px-4 z-20 uppercase">
-        POWERED BY ANAHATA SOFTWARE &bull; CONTACT: <span class="text-zinc-400">anahata.software@gmail.com</span>
-    </div>
-
-    <!-- Global Accent Footer Bar -->
-    <div class="accent-footer"></div>
-</div>
-</body>
-</html>
+        <!-- Active Navigation Buttons -->
+        <div class="flex flex-col sm:flex-row w-full sm:w-auto sm:space-x-4 space-y-3 sm:space-y-0 px-4 sm:px-0 mb-6">
+            <a href="market://details?id=com.anahata.browser_default"
+               onclick="setTimeout(function(){ window.location.href='https
